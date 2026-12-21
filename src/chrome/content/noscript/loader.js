@@ -2,6 +2,13 @@
 
 var { interfaces: Ci, classes: Cc, utils: Cu, results: Cr } = Components;
 
+// Just ignore import error because not available in older versions.
+try {
+  Cu.importGlobalProperties(["InspectorUtils"]);
+} catch (e) {
+  // Cu.reportError("InspectorUtils not available");
+}
+
 Cu.import("resource://gre/modules/Services.jsm");
 Cu.import("resource://gre/modules/XPCOMUtils.jsm");
 Cu.import(`chrome://noscript/content/importer.jsm`);

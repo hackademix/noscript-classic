@@ -45,14 +45,20 @@ var WinScript = {
     : function() { return false; }
     );
   },
-  _domUtils: Cc["@mozilla.org/inspector/dom-utils;1"].getService(Ci.inIDOMUtils),
+  get _domUtils() {
+    try {
+      return Cc["@mozilla.org/inspector/dom-utils;1"].getService(Ci.inIDOMUtils);
+    } catch (e) {}
+    // Cu.reportError("this._domUtils not available use InspectorUtils");
+    return InspectorUtils;
+  },
   patchStyle: function(doc) {
+    // Cu.reportError("Calling this._domUtils.getAllStyleSheets");
     let ss = this._domUtils.getAllStyleSheets(doc);
     // reverse loop because the preference stylesheet is almost always the last one
     for (let j = ss.length; j-- > 0;) {
       let s = ss[j];
       switch(s.href) {
-  
         case "about:PreferenceStyleSheet":
           {
             let rules = s.cssRules;
